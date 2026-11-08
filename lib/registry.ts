@@ -527,6 +527,75 @@ export default function Example() {
     notes: ["منو با position: fixed روی کل صفحه باز می‌شود و z-index بالایی دارد.", "آیتم‌ها از بالای دایره شروع می‌شوند و پادساعتگرد (راست‌به‌چپ) چیده می‌شوند."],
   },
   {
+    slug: "dish-orbit-carousel-food",
+    promptFile: "dish-orbit-carousel-food.md",
+    name: "Dish Orbit Carousel",
+    nameFa: "کاروسل مداری غذا",
+    summary: "منوی غذا که بشقاب روی یک مدار بزرگ می‌چرخد و با اسکرول صفحه غذای بعدی می‌آید.",
+    description:
+      "بخش منو هنگام اسکرول پین می‌شود و هر مرحله‌ی اسکرول غذای بعدی را می‌آورد؛ بشقاب قبلی از بالای مدار بیرون می‌رود و بشقاب بعدی از طرف دیگر وارد می‌شود. عنوان دوخطی، کارت سرآشپز با نشان امتیاز، کمان رنگی پشت صحنه و نوار تصاویر کوچک هم با آن هماهنگ می‌شوند. پیکان‌ها، تصاویر کوچک، کلیدهای جهت‌دار و کشیدن انگشت هم کار می‌کنند.",
+    tags: ["کاروسل", "غذا", "اسکرول", "انیمیشن"],
+    file: "components/ui/dish-orbit-carousel.tsx",
+    extraFiles: [],
+    dependencies: ["gsap"],
+    usage: `import DishOrbitCarousel, { type Dish } from "@/components/ui/dish-orbit-carousel";
+
+const dishes: Dish[] = [
+  {
+    title: "کباب زغالی",
+    subtitle: "ریب‌آی",
+    image: "/dishes/steak.webp",
+    rating: 4.9,
+    chef: "سرآشپز مارا لیند",
+    kitchen: "امبر کانتر",
+    description: "گوشت ۲۸ روز خشک‌رسیده، روی زغال مهر و موم‌شده.",
+    likes: 96,
+    ingredients: ["ریب‌آی", "سیب‌زمینی سرخ‌کرده", "بروکلی"],
+    accent: "#f6a37c",
+  },
+  // ...
+];
+
+export default function Page() {
+  return <DishOrbitCarousel dishes={dishes} onOrder={(d) => console.log(d.title)} />;
+}`,
+    props: [
+      { name: "dishes", type: "Dish[]", description: "فهرست غذاها (حداقل یکی)." },
+      { name: "height", type: "string", default: "'100svh'", description: "ارتفاع ریشه؛ طول مشخص CSS (درصد کار نمی‌کند)." },
+      { name: "backdrop", type: "string", description: "عکس اختیاری پشت صحنه، مثلاً دیوار آشپزخانه." },
+      { name: "loop", type: "boolean", default: "true", description: "اسکرول بی‌پایان: بعد از آخرین غذا دوباره اولی می‌آید." },
+      { name: "fontSrc", type: "string | null", default: "فونت Outfit درون‌خطی", description: "فونت woff2 عنوان‌ها؛ null یعنی فونت پروژه." },
+      { name: "onPlay", type: "(dish: Dish, index: number) => void", description: "کلیک «پخش ویدیو»." },
+      { name: "onOrder", type: "(dish: Dish, index: number) => void", description: "کلیک «سفارش غذا»." },
+      { name: "onChange", type: "(index: number) => void", description: "با عوض شدن غذا صدا زده می‌شود." },
+      { name: "className", type: "string", description: "کلاس اضافه برای ریشه." },
+    ],
+    types: [
+      { name: "Dish", props: [
+        { name: "title", type: "string", description: "خط نازک و اول عنوان." },
+        { name: "subtitle", type: "string", description: "خط ضخیم و دوم عنوان." },
+        { name: "image", type: "string", description: "عکس بشقاب؛ ترجیحاً از بالا، بدون پس‌زمینه و مربع." },
+        { name: "alt", type: "string", description: "متن جایگزین تصویر." },
+        { name: "eyebrow", type: "string", description: "خط کوچک بالای عنوان." },
+        { name: "label", type: "string", description: "برچسب دوخطی زیر تصویر کوچک." },
+        { name: "rating", type: "number", description: "امتیاز از ۵." },
+        { name: "chef", type: "string", description: "نام سرآشپز." },
+        { name: "kitchen", type: "string", description: "آشپزخانه یا رستوران." },
+        { name: "description", type: "string", description: "توضیح غذا." },
+        { name: "likes", type: "number", description: "تعداد پسند." },
+        { name: "ingredients", type: "string[]", description: "مواد اولیه." },
+        { name: "accent", type: "string", description: "رنگ نشان و کمان (hex یا rgb)." },
+      ] },
+    ],
+    notes: [
+      "gsap و ScrollTrigger را نصب کنید؛ بخش با اسکرول صفحه پین می‌شود، پس کامپوننت را داخل صفحه‌ای قرار دهید که ارتفاع کافی برای اسکرول دارد.",
+      "مدار چرخش بشقاب، افکت پاک‌شدن عنوان و نوار تصاویر به جهت چپ‌به‌راست وابسته‌اند، برای همین ریشه dir=\"ltr\" دارد؛ فقط متن‌ها فارسی و راست‌به‌چپ‌اند.",
+      "متن‌ها فارسی‌اند و فونت به‌صورت پیش‌فرض Vazirmatn (با جایگزین Tahoma) است؛ وزیرمتن را در layout بارگذاری کنید (در Next.js با next/font/google). فونت لاتین Outfit درون‌خطی است و حروف فارسی از Vazirmatn می‌آیند.",
+      "عکس بشقاب‌ها و پس‌زمینه در دمو به‌صورت base64 درون‌خطی‌اند؛ در پروژه‌ی خود از آدرس معمولی استفاده کنید.",
+      "در حالت prefers-reduced-motion انیمیشن‌ها کم می‌شوند.",
+    ],
+  },
+  {
     slug: "fisometric-lift-carousel",
     promptFile: "fisometric-lift-carousel.md",
     name: "Isometric Lift Carousel",
@@ -899,6 +968,146 @@ export default function Page() {
     ],
   },
   {
+    slug: "skincare-product-shelf",
+    promptFile: "skincare-product-shelf.md",
+    name: "Skincare Product Shelf",
+    nameFa: "قفسه‌ی محصولات مراقبت پوست",
+    summary: "سه قفسه‌ی شناور با دوازده محصول آرایشی که با کلیک به صفحه‌ی محصول می‌روند و می‌چرخند.",
+    description:
+      "قفسه‌ای فروشگاهی با محصولات نقاشی‌شده با SVG (جار، تیوب، پمپ، قطره‌چکان، عطر و ...). با کلیک روی هر محصول، از جای خود روی قفسه به صفحه‌ی محصول می‌رود و یک دور می‌چرخد؛ با کشیدن می‌توانید آن را بچرخانید و بعد از رها کردن آرام می‌ایستد. صفحه‌ی محصول امتیاز، قیمت، اندازه‌ها، تعداد، افزودن به سبد و بخش‌های جزئیات، مواد و روش استفاده دارد. با Escape یا دکمه‌ی «قفسه» محصول به جای خود برمی‌گردد.",
+    tags: ["فروشگاه", "محصول", "انیمیشن", "سه‌بعدی"],
+    file: "components/ui/skincare-product-shelf.tsx",
+    extraFiles: ["lib/utils.ts"],
+    dependencies: ["motion", "lucide-react", "clsx", "tailwind-merge"],
+    usage: `import { ProductShelf } from "@/components/ui/skincare-product-shelf";
+
+export default function Page() {
+  return <ProductShelf currency="دلار" />;
+}`,
+    props: [
+      { name: "products", type: "Product[]", default: "DEFAULT_PRODUCTS", description: "دوازده محصول؛ سه ردیف چهارتایی." },
+      { name: "currency", type: "string", default: "'دلار'", description: "واحد پول کنار قیمت." },
+      { name: "className", type: "string", description: "کلاس اضافه برای ریشه." },
+      { name: "children", type: "ReactNode", description: "محتوای اضافه روی صفحه." },
+    ],
+    types: [
+      { name: "Product", props: [
+        { name: "id", type: "string", description: "شناسه‌ی یکتا." },
+        { name: "kind", type: "'jar' | 'tube' | 'pump' | 'dropper' | 'perfume' | 'mist' | 'bottle' | 'stick' | 'lip'", description: "شکل بسته‌بندی." },
+        { name: "name", type: "string", description: "نام کامل." },
+        { name: "short", type: "string", description: "نام چاپ‌شده روی بسته." },
+        { name: "sub", type: "string", description: "خط دوم روی بسته." },
+        { name: "category", type: "string", description: "دسته." },
+        { name: "color", type: "string", description: "رنگ بدنه." },
+        { name: "cap", type: "string", description: "رنگ درپوش." },
+        { name: "label", type: "string", description: "رنگ برچسب." },
+        { name: "ink", type: "string", description: "رنگ چاپ." },
+        { name: "glass", type: "boolean", description: "بسته‌ی شیشه‌ای شفاف." },
+        { name: "liquid", type: "string", description: "رنگ مایع داخل بسته." },
+        { name: "price", type: "number", description: "قیمت." },
+        { name: "compareAt", type: "number", description: "قیمت قبل از تخفیف." },
+        { name: "sizes", type: "string[]", description: "اندازه‌ها." },
+        { name: "rating", type: "number", description: "امتیاز از ۵." },
+        { name: "reviews", type: "number", description: "تعداد امتیازها." },
+        { name: "tagline", type: "string", description: "شعار کوتاه." },
+        { name: "description", type: "string", description: "توضیح." },
+        { name: "benefits", type: "string[]", description: "ویژگی‌ها (بخش جزئیات)." },
+        { name: "ingredients", type: "string", description: "مواد تشکیل‌دهنده." },
+        { name: "howTo", type: "string", description: "روش استفاده." },
+      ] },
+    ],
+    notes: [
+      "به lib/utils.ts (تابع cn) و پکیج‌های motion و lucide-react نیاز دارد.",
+      "ریشه dir=\"rtl\" دارد و کلاس‌های فیزیکی چپ/راست به start/end تبدیل شده‌اند؛ پیکان «قفسه» هم راست‌به‌چپ است.",
+      "متن‌ها فارسی‌اند و فونت به‌صورت پیش‌فرض Vazirmatn (با جایگزین Tahoma) است؛ وزیرمتن را در layout بارگذاری کنید (در Next.js با next/font/google).",
+      "ارقام با faNum فارسی نمایش داده می‌شوند و مواد تشکیل‌دهنده (INCI) عمداً لاتین و چپ‌به‌راست مانده‌اند.",
+      "نام برند روی بسته‌ها (SKASMAN) لاتین است و می‌توانید در کد عوضش کنید.",
+    ],
+  },
+  {
+    slug: "sneaker-product-hero",
+    promptFile: "sneaker-product-hero.md",
+    name: "Sneaker Product Hero",
+    nameFa: "هیرو محصول کفش",
+    summary: "بخش جزئیات یک کفش در چند رنگ با تعویض رنگ انیمیشنی، قیمت‌گذاری بر اساس سایز، گالری و ذره‌بین.",
+    description:
+      "نام و توضیح در یک طرف، کفش شناور در وسط و ستون خرید در طرف دیگر (سایز، امتیاز، قیمت، رنگ‌ها، افزودن به سبد و دکمه‌ی علاقه‌مندی). تعویض رنگ، کفش را از بالا بیرون و کفش جدید را از پایین می‌آورد و پس‌زمینه رنگ تازه می‌گیرد. هر سایز قیمت و امتیاز خودش را دارد و اعداد غلتان عوض می‌شوند. گالری عکس‌ها، قلب علاقه‌مندی، توست سبد و ذره‌بین با نگه‌داشتن اشاره‌گر هم دارد.",
+    tags: ["محصول", "فروشگاه", "هیرو", "انیمیشن"],
+    file: "components/ui/sneaker-product-hero.tsx",
+    extraFiles: [],
+    dependencies: ["gsap"],
+    usage: `import SneakerProductHero, { type SneakerVariant } from "@/components/ui/sneaker-product-hero";
+
+const variants: SneakerVariant[] = [
+  { name: "مشکی", swatch: "#1d1d1f", tint: "#7fd8bd", src: "/shoes/onyx.webp" },
+  { name: "کبالت", swatch: "#2f4fd0", src: "/shoes/cobalt.webp", soldOut: ["36"] },
+];
+
+export default function Page() {
+  return (
+    <SneakerProductHero
+      variants={variants}
+      title="کستر ویپر پیس ۳"
+      price={250}
+      onAddToCart={({ variant, size }) => console.log(variant.name, size)}
+    />
+  );
+}`,
+    props: [
+      { name: "variants", type: "SneakerVariant[]", description: "رنگ‌های کفش (الزامی)." },
+      { name: "defaultVariant", type: "number", default: "0", description: "اندیس رنگ نمایش اول." },
+      { name: "eyebrow", type: "string", default: "'کفش دو زنانه'", description: "خط کوچک بالای عنوان." },
+      { name: "title", type: "string", default: "'کستر ویپر پیس ۳'", description: "عنوان." },
+      { name: "description", type: "string", description: "توضیح محصول." },
+      { name: "sizes", type: "SneakerSize[]", description: "سایزها؛ هر کدام می‌توانند قیمت، امتیاز و موجودی خودشان را داشته باشند." },
+      { name: "price", type: "number", default: "250", description: "قیمت پایه." },
+      { name: "rating", type: "number", default: "4.5", description: "امتیاز پایه از ۵." },
+      { name: "reviews", type: "number", default: "120", description: "تعداد نظرهای پایه." },
+      { name: "currency", type: "string", default: "'$'", description: "نماد پول پیش از قیمت." },
+      { name: "lowStock", type: "number", default: "3", description: "در این تعداد یا کمتر هشدار «فقط N جفت» نشان داده می‌شود." },
+      { name: "toast", type: "string", default: "'سبد خرید به‌روز شد'", description: "متن توست بعد از افزودن به سبد." },
+      { name: "likeColor", type: "string", default: "'#e11d48'", description: "رنگ قلب علاقه‌مندی." },
+      { name: "onAddToCart", type: "(info: { variant: SneakerVariant; size: string; price: number }) => void", description: "با افزودن به سبد صدا زده می‌شود." },
+      { name: "onLikeChange", type: "(liked: boolean) => void", description: "با تغییر علاقه‌مندی." },
+      { name: "height", type: "number | string", default: "'100svh'", description: "حداقل ارتفاع بخش." },
+      { name: "className", type: "string", description: "کلاس اضافه برای ریشه." },
+      { name: "style", type: "React.CSSProperties", description: "استایل اضافه برای ریشه." },
+    ],
+    types: [
+      { name: "SneakerVariant", props: [
+        { name: "name", type: "string", description: "نام رنگ؛ برچسب، متن جایگزین و کلمه‌ی پشت کفش." },
+        { name: "swatch", type: "string", description: "رنگ دایره‌ی انتخاب." },
+        { name: "tint", type: "string", description: "رنگ پس‌زمینه؛ پیش‌فرض swatch." },
+        { name: "src", type: "string", description: "عکس کفش از کنار (پنجه سمت چپ) با پس‌زمینه‌ی شفاف." },
+        { name: "gallery", type: "SneakerView[]", description: "همه‌ی عکس‌های این رنگ؛ پیش‌فرض هفت قاب‌بندی از src." },
+        { name: "soldOut", type: "string[]", description: "سایزهایی که در این رنگ تمام شده‌اند." },
+        { name: "stock", type: "{ [size: string]: number }", description: "موجودی هر سایز برای این رنگ." },
+      ] },
+      { name: "SneakerSize", props: [
+        { name: "label", type: "string", description: "برچسب سایز." },
+        { name: "soldOut", type: "boolean", description: "ناموجود بودن." },
+        { name: "price", type: "number", description: "قیمت این سایز." },
+        { name: "rating", type: "number", description: "امتیاز این سایز." },
+        { name: "reviews", type: "number", description: "تعداد نظرهای این سایز." },
+        { name: "stock", type: "number", description: "تعداد جفت باقی‌مانده؛ ۰ یعنی ناموجود." },
+      ] },
+      { name: "SneakerView", props: [
+        { name: "src", type: "string", description: "آدرس عکس." },
+        { name: "label", type: "string", description: "برچسب در گالری." },
+        { name: "focus", type: "[number, number]", description: "نقطه‌ی بزرگ‌نمایی (کسری از ۰ تا ۱)." },
+        { name: "zoom", type: "number", default: "1", description: "میزان بزرگ‌نمایی." },
+        { name: "mirror", type: "boolean", description: "قرینه کردن عکس." },
+      ] },
+    ],
+    notes: [
+      "متن‌ها فارسی و راست‌به‌چپ‌اند، اما چیدمان صحنه (اطلاعات یک طرف، کفش وسط، خرید طرف دیگر) و حرکت gsap به جهت چپ‌به‌راست وابسته است، پس ریشه dir=\"ltr\" دارد.",
+      "متن‌ها فارسی‌اند و فونت به‌صورت پیش‌فرض Vazirmatn (با جایگزین Tahoma) است؛ وزیرمتن را در layout بارگذاری کنید (در Next.js با next/font/google).",
+      "اعداد (سایز، قیمت، تعداد نظر) با تابع fa به ارقام فارسی تبدیل می‌شوند.",
+      "عکس کفش باید از کنار و با پس‌زمینه‌ی شفاف باشد؛ پنجه سمت چپ.",
+      "در حالت prefers-reduced-motion همه‌چیز بدون شناور شدن، کج شدن و جاروب نور عوض می‌شود.",
+    ],
+  },
+  {
     slug: "sushi-menu",
     promptFile: "sushi-menu.md",
     name: "Sushi Conveyor Menu",
@@ -1086,6 +1295,55 @@ export default function Hero() {
       { name: "className", type: "string", description: "کلاس اضافه؛ ارتفاع هیرو را اینجا تعیین کنید." },
     ],
     notes: ["هیرو باید ارتفاع مشخص داشته باشد (مثلاً h-[560px]).", "تصاویر از راست وارد می‌شوند و به چپ می‌روند. برای راست‌به‌چپ بودن محتوای children، dir=\"rtl\" را به خود هیرو بدهید (همه‌ی پراپ‌های div پشتیبانی می‌شوند)."],
+  },
+  {
+    slug: "tumble-deck",
+    promptFile: "tumble-deck.md",
+    name: "Tumble Deck Showcase",
+    nameFa: "نمایشگاه کارت‌های واژگون",
+    summary: "دسته‌ای از اسکرین‌شات صفحه‌ها که کارت جلو روی زمین می‌افتد و با اسکرول بی‌پایان ورق می‌خورد.",
+    description:
+      "دسته‌ای از اسکرین‌شات وب‌سایت‌ها که لبه‌ای کنار هم ایستاده‌اند؛ کارت جلو روی لبه‌ی پایینش به جلو می‌افتد و صاف روی زمین می‌نشیند، دسته جلو می‌آید و کارت بعدی می‌افتد. با چرخ ماوس، تاچ‌پد یا کشیدن کار می‌کند و بی‌پایان است. با CSS سه‌بعدی ساخته شده و تنها یک عدد (موقعیت دسته) همه‌چیز را می‌راند.",
+    tags: ["کاروسل", "سه‌بعدی", "اسکرول", "گالری"],
+    file: "components/ui/tumble-deck-showcase.tsx",
+    extraFiles: [],
+    dependencies: ["gsap"],
+    usage: `import TumbleDeckShowcase from "@/components/ui/tumble-deck-showcase";
+
+export default function Page() {
+  return (
+    <TumbleDeckShowcase
+      cards={[
+        { src: "/shots/a.webp", alt: "صفحه‌ی فرود یک دستیار هوشمند" },
+        { src: "/shots/b.webp", alt: "صفحه‌ی فرایند کار استودیو" },
+      ]}
+    />
+  );
+}`,
+    props: [
+      { name: "cards", type: "TumbleCard[]", description: "کارت‌ها (src و alt)." },
+      { name: "height", type: "number | string", default: "'100svh'", description: "ارتفاع کادر؛ هر طول CSS." },
+      { name: "aspect", type: "number", default: "2.06", description: "نسبت عرض به ارتفاع کارت؛ تصویر از بالا بریده می‌شود." },
+      { name: "scrollPerCard", type: "number", default: "240", description: "پیمایش چرخ یا تاچ‌پد (px) برای افتادن یک کارت." },
+      { name: "depth", type: "number", default: "5", description: "تعداد کارت‌های ایستاده‌ی پشت کارت جلو." },
+      { name: "background", type: "string", default: "var(--color-background)", description: "پس‌زمینه." },
+      { name: "className", type: "string", description: "کلاس اضافه برای ریشه." },
+      { name: "style", type: "React.CSSProperties", description: "استایل اضافه برای ریشه." },
+      { name: "ariaLabel", type: "string", default: "'نمایشگاه صفحه‌های وب'", description: "برچسب دسترس‌پذیری." },
+    ],
+    types: [
+      { name: "TumbleCard", props: [
+        { name: "src", type: "string", description: "آدرس تصویر." },
+        { name: "alt", type: "string", description: "متن جایگزین تصویر." },
+      ] },
+    ],
+    notes: [
+      "ریشه dir=\"rtl\" دارد؛ هندسه‌ی سه‌بعدی به جهت وابسته نیست و در راست‌به‌چپ کلید ← کارت بعدی را می‌آورد.",
+      "تنها متن قابل‌خواندن، توضیح sr-only با ارقام فارسی است؛ بقیه تصویرند.",
+      "gsap فقط برای ticker نرم استفاده می‌شود.",
+      "تصاویر با تگ img ساده نمایش داده می‌شوند و نیازی به تنظیم next.config نیست.",
+      "در حالت prefers-reduced-motion کارت‌ها یکی‌یکی و بدون اسکراب عوض می‌شوند.",
+    ],
   },
   {
     slug: "wallet-card",

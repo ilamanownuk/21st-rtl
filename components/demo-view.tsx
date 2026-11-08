@@ -15,6 +15,7 @@ const DEMOS: Record<string, ComponentType> = {
   "card-stack-slider": dynamic(() => import("@/components/demos/card-stack-slider"), { ssr: false }),
   "carousel-of-cards-flex-col": dynamic(() => import("@/components/demos/carousel-of-cards-flex-col"), { ssr: false }),
   "circular-navigation-menu": dynamic(() => import("@/components/demos/circular-navigation-menu"), { ssr: false }),
+  "dish-orbit-carousel-food": dynamic(() => import("@/components/demos/dish-orbit-carousel-food"), { ssr: false }),
   "fisometric-lift-carousel": dynamic(() => import("@/components/demos/fisometric-lift-carousel"), { ssr: false }),
   "glassmorphism-folder": dynamic(() => import("@/components/demos/glassmorphism-folder"), { ssr: false }),
   "image-upload-cropper": dynamic(() => import("@/components/demos/image-upload-cropper"), { ssr: false }),
@@ -22,9 +23,12 @@ const DEMOS: Record<string, ComponentType> = {
   "polaroid-image-carousel": dynamic(() => import("@/components/demos/polaroid-image-carousel"), { ssr: false }),
   "product-rail-gallery-fashion-store": dynamic(() => import("@/components/demos/product-rail-gallery-fashion-store"), { ssr: false }),
   "scroll-morth-hero": dynamic(() => import("@/components/demos/scroll-morth-hero"), { ssr: false }),
+  "skincare-product-shelf": dynamic(() => import("@/components/demos/skincare-product-shelf"), { ssr: false }),
+  "sneaker-product-hero": dynamic(() => import("@/components/demos/sneaker-product-hero"), { ssr: false }),
   "sushi-menu": dynamic(() => import("@/components/demos/sushi-menu"), { ssr: false }),
   "team-rail": dynamic(() => import("@/components/demos/team-rail"), { ssr: false }),
   "tilted-grid-hero": dynamic(() => import("@/components/demos/tilted-grid-hero"), { ssr: false }),
+  "tumble-deck": dynamic(() => import("@/components/demos/tumble-deck"), { ssr: false }),
   "wallet-card": dynamic(() => import("@/components/demos/wallet-card"), { ssr: false }),
 };
 
