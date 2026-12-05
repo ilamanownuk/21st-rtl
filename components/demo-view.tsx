@@ -10,6 +10,7 @@ const DEMOS: Record<string, ComponentType> = {
   "agentic-factory": dynamic(() => import("@/components/demos/agentic-factory"), { ssr: false }),
   "bank-card": dynamic(() => import("@/components/demos/bank-card"), { ssr: false }),
   "bento-gallery": dynamic(() => import("@/components/demos/bento-gallery"), { ssr: false }),
+  "cabin-to-sky-scroll": dynamic(() => import("@/components/demos/cabin-to-sky-scroll"), { ssr: false }),
   "card-deck-carousel": dynamic(() => import("@/components/demos/card-deck-carousel"), { ssr: false }),
   "card-image-carousel": dynamic(() => import("@/components/demos/card-image-carousel"), { ssr: false }),
   "card-stack-slider": dynamic(() => import("@/components/demos/card-stack-slider"), { ssr: false }),
