@@ -967,6 +967,104 @@ export default function Example() {
     ],
   },
   {
+    slug: "receiper-printer",
+    promptFile: "receiper-printer.md",
+    name: "Receipt Printer",
+    nameFa: "چاپگر رسید",
+    summary: "چاپگر رسید کافه که کاغذ را خط‌به‌خط بیرون می‌دهد و با کشیدن رسید، آن را از لبه‌ی دندانه‌دار پاره می‌کنید.",
+    description:
+      "با انتخاب درصد انعام، جمع کل روی نمایشگر به‌نرمی عوض می‌شود. با زدن دکمه، کاغذ با مکث‌های موتور واقعی بیرون می‌آید؛ کشیدن رو به پایین اول مقاومت دارد و بعد کاغذ جدا می‌شود و دنبال دست می‌آید. همه‌ی مبلغ‌ها از روی اقلام، مالیات و انعام حساب می‌شوند و در حالت کاهش حرکت، چاپ بدون انیمیشن انجام می‌شود.",
+    tags: ["رسید", "پرداخت", "تعاملی", "کشیدنی"],
+    file: "components/ui/receipt-printer.tsx",
+    extraFiles: ["lib/utils.ts"],
+    dependencies: ["framer-motion", "clsx", "tailwind-merge"],
+    usage: `import { ReceiptPrinter } from "@/components/ui/receipt-printer";
+
+export default function Page() {
+  return (
+    <ReceiptPrinter
+      store="کافه انجیر"
+      items={[
+        { name: "فلت وایت", quantity: 2, price: 95000 },
+        { name: "کروسان بادام", price: 120000 },
+      ]}
+      taxRate={0.1}
+      onPrint={(total) => console.log(total)}
+    />
+  );
+}`,
+    props: [
+      { name: "store", type: "string", default: "'کافه انجیر'", description: "نام فروشگاه، بالای رسید." },
+      { name: "address", type: "string", default: "'خیابان توسکا، پلاک ۱۸'", description: "نشانی زیر نام فروشگاه." },
+      { name: "date", type: "string", default: "'شنبه ۲۳ اسفند ۱۴۰۴، ۱۰:۴۲'", description: "تاریخ و ساعت؛ همان‌طور که نوشته شود چاپ می‌شود." },
+      { name: "orderNumber", type: "string", default: "'۰۴۱۷'", description: "شماره‌ی سفارش؛ طرح بارکد تزئینی هم از روی آن ساخته می‌شود." },
+      { name: "table", type: "string", default: "'میز ۶'", description: "متن روبه‌روی شماره‌ی سفارش." },
+      { name: "message", type: "string", default: "'باز هم گرسنه برگردید'", description: "خط آخر، زیر بارکد." },
+      { name: "items", type: "ReceiptItem[]", default: "چهار قلم نمونه", description: "اقلام رسید." },
+      { name: "taxRate", type: "number", default: "0.1", description: "نرخ مالیات؛ 0.1 یعنی ۱۰٪." },
+      { name: "tips", type: "number[]", default: "[0, 0.1, 0.15, 0.2]", description: "گزینه‌های انعام؛ 0 یعنی بدون انعام." },
+      { name: "defaultTip", type: "number", default: "0.15", description: "انعام انتخاب‌شده در شروع." },
+      { name: "currency", type: "string", default: "'تومان'", description: "واحد پول که بعد از جمع کل نوشته می‌شود." },
+      { name: "autoPrint", type: "boolean", default: "true", description: "وقتی چاپگر وارد دید شد، یک بار خودکار چاپ کند." },
+      { name: "onPrint", type: "(total: number) => void", description: "هنگام شروع چاپ با جمع کل صدا زده می‌شود." },
+      { name: "onTear", type: "() => void", description: "هنگام پاره شدن رسید صدا زده می‌شود." },
+      { name: "className", type: "string", description: "کلاس اضافه برای ریشه." },
+    ],
+    types: [
+      {
+        name: "ReceiptItem",
+        props: [
+          { name: "name", type: "string", required: true, description: "نام قلم." },
+          { name: "quantity", type: "number", default: "1", description: "تعداد." },
+          { name: "price", type: "number", required: true, description: "قیمت یک عدد." },
+        ],
+      },
+    ],
+    notes: [
+      "به lib/utils.ts (تابع cn) نیاز دارد.",
+      "برخلاف نسخه‌ی اصلی، currency کد ارز (مثل USD) نیست و خود متن واحد پول است؛ عددها با ارقام و جداکننده‌ی فارسی نوشته می‌شوند.",
+      "بارکد فقط تزئینی است و قابل اسکن نیست.",
+    ],
+  },
+  {
+    slug: "scanner-card-stream",
+    promptFile: "scanner-card-stream.md",
+    name: "Scanner Card Stream",
+    nameFa: "جریان کارت‌ها زیر اسکنر",
+    summary: "ردیفی از کارت‌های بانکی که از زیر یک خط اسکنر نورانی رد می‌شوند و به کد متنی تبدیل می‌شوند.",
+    description:
+      "کارت‌ها پیوسته حرکت می‌کنند و هر بخشی که از خط بنفش وسط بگذرد، از تصویر به نویسه‌های درهم تبدیل می‌شود. ذرات three.js در پس‌زمینه و ذرات canvas کنار خط، هنگام اسکن بیشتر می‌شوند. ردیف را می‌شود با ماوس یا انگشت کشید و پرتاب کرد. برای هیروی محصولات مالی، امنیتی و هوش مصنوعی مناسب است.",
+    tags: ["کارت", "اسکنر", "three.js", "هیرو"],
+    file: "components/ui/scanner-card-stream.tsx",
+    extraFiles: [],
+    dependencies: ["three"],
+    devDependencies: ["@types/three"],
+    usage: `import { ScannerCardStream } from "@/components/ui/scanner-card-stream";
+
+const cards = ["/cards/01.png", "/cards/02.png", "/cards/03.png"];
+
+export default function Page() {
+  return <ScannerCardStream cardImages={cards} showControls showSpeed />;
+}`,
+    props: [
+      { name: "showControls", type: "boolean", default: "false", description: "دکمه‌های توقف/ادامه، از نو و تغییر جهت را نشان می‌دهد." },
+      { name: "showSpeed", type: "boolean", default: "false", description: "سرعت لحظه‌ای را پایین صفحه نشان می‌دهد." },
+      { name: "initialSpeed", type: "number", default: "150", description: "سرعت شروع (پیکسل بر ثانیه)؛ با اصطکاک تا ۳۰ کم می‌شود." },
+      { name: "direction", type: "-1 | 1", default: "-1", description: "جهت حرکت: ۱- به چپ و ۱ به راست." },
+      { name: "cardImages", type: "string[]", default: "پنج کارت نمونه", description: "آدرس تصویر کارت‌ها با نسبت ۴۰۰ در ۲۵۰. آرایه را بیرون از کامپوننت تعریف کنید تا در هر رندر از نو ساخته نشود." },
+      { name: "repeat", type: "number", default: "6", description: "تعداد تکرار فهرست کارت‌ها در ردیف." },
+      { name: "cardGap", type: "number", default: "60", description: "فاصله‌ی کارت‌ها به پیکسل." },
+      { name: "friction", type: "number", default: "0.95", description: "ضریب کم شدن سرعت در هر فریم؛ نزدیک‌تر به ۱ یعنی دیرتر کند می‌شود." },
+      { name: "scanEffect", type: "'clip' | 'scramble'", default: "'scramble'", description: "scramble نویسه‌ها را هنگام اسکن به‌هم می‌ریزد؛ clip فقط برش می‌دهد." },
+    ],
+    notes: [
+      "ریشه عمداً dir=\"ltr\" است، چون جای خط اسکنر، برش کارت‌ها و translateX همگی از لبه‌ی چپ حساب می‌شوند؛ دکمه‌ها و متن‌ها راست‌به‌چپ و فارسی‌اند.",
+      "در پرامپت اصلی کد کشیدن، دکمه‌های کنترل و پاک‌سازی هنگام unmount حذف شده بود؛ این بخش‌ها در همین نسخه نوشته شده‌اند.",
+      "کامپوننت هم‌عرض ظرف و به ارتفاع صفحه است، اما اسکنر از وسط پنجره حساب می‌شود؛ آن را تمام‌عرض استفاده کنید.",
+      "تصاویر نمونه از cdn.21st.dev می‌آیند و نوشته‌ی روی خود کارت‌ها بخشی از تصویر است؛ برای استفاده‌ی واقعی تصاویر خودتان را بدهید.",
+    ],
+  },
+  {
     slug: "scroll-morth-hero",
     promptFile: "scroll-morth-hero.md",
     name: "Scroll Morph Hero",
@@ -1135,6 +1233,36 @@ export default function Page() {
       "اعداد (سایز، قیمت، تعداد نظر) با تابع fa به ارقام فارسی تبدیل می‌شوند.",
       "عکس کفش باید از کنار و با پس‌زمینه‌ی شفاف باشد؛ پنجه سمت چپ.",
       "در حالت prefers-reduced-motion همه‌چیز بدون شناور شدن، کج شدن و جاروب نور عوض می‌شود.",
+    ],
+  },
+  {
+    slug: "stone-house-scroll-hero",
+    promptFile: "stone-house-scroll-hero.md",
+    name: "Stone House Scroll Hero",
+    nameFa: "هیروی فیلمی خانه‌ی سنگی",
+    summary: "پرواز پیوسته‌ی دوربین از روی جنگل تا داخل ویلا و لبه‌ی استخر که با اسکرول جلو و عقب می‌رود.",
+    description:
+      "فیلم پخش نمی‌شود؛ اسکرول فریم آن را انتخاب می‌کند و هرجا متنی برای خواندن هست دوربین آرام می‌گیرد. متن‌ها روی بخش‌های خالی قاب می‌نشینند، سه واژه‌ی «سنگ، سایه، هوا» با ستون‌های دیوار شیشه‌ای حرکت می‌کنند و جمله‌ی پایانی از پشت لبه‌ی استخر بالا می‌آید. بعد از فیلم، بخش معرفی خانه و چهار فضای آن می‌آید. صدای محیط فقط با دکمه روشن می‌شود و در حالت کاهش حرکت، تصاویر ثابت نمایش داده می‌شوند.",
+    tags: ["هیرو", "اسکرول", "ویدیو", "معماری"],
+    file: "components/ui/stone-house-scroll-hero.tsx",
+    extraFiles: [],
+    dependencies: ["framer-motion", "lucide-react"],
+    usage: `import { StoneHouseScrollHero } from "@/components/ui/stone-house-scroll-hero";
+
+export default function Page() {
+  return (
+    <div className="w-full">
+      <StoneHouseScrollHero />
+    </div>
+  );
+}`,
+    props: [],
+    types: [],
+    notes: [
+      "کامپوننت prop ندارد و ارتفاع چند صفحه را خودش می‌سازد؛ آن را داخل ظرفی با ارتفاع محدود یا overflow پنهان نگذارید تا sticky کار کند. متن‌ها، فضاها (ROOMS) و مشخصات (DATA) در ثابت‌های بالای فایل‌اند.",
+      "متن‌ها و بخش‌های بعد از فیلم راست‌به‌چپ‌اند، اما جای متن‌های روی فیلم مثل نسخه‌ی اصلی مانده است، چون به بخش‌های خالی خود تصویر (آسمان، سقف، تپه‌ی تاریک) وابسته است و آینه کردنشان متن را روی خانه می‌اندازد.",
+      "ویدیو، تصاویر و صداها از cdn.21st.dev بارگذاری می‌شوند؛ برای استفاده‌ی واقعی آن‌ها را روی میزبان خودتان بگذارید و ثابت‌های بالای فایل را عوض کنید.",
+      "دکمه‌ی «پرسش درباره‌ی تاریخ‌ها» به # لینک شده است؛ آدرس واقعی را جایگزین کنید.",
     ],
   },
   {

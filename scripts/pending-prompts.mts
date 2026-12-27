@@ -17,10 +17,13 @@ function addedAt(file: string): number {
 const pending = fs
   .readdirSync(DIR)
   .filter((f) => f.endsWith(".md") && !registered.has(f))
-  .map((file) => ({ file, addedAt: addedAt(file), origin: parseOrigin(fs.readFileSync(`${DIR}/${file}`, "utf8")) }))
+  .map((file) => {
+    const prompt = fs.readFileSync(`${DIR}/${file}`, "utf8");
+    return { file, addedAt: addedAt(file), origin: parseOrigin(prompt), hasCode: prompt.includes("```tsx") };
+  })
   .sort((a, b) => (a.addedAt === b.addedAt ? a.file.localeCompare(b.file) : a.addedAt - b.addedAt));
 
-for (const { file, origin } of pending) {
-  console.log(`${origin ? "READY" : "NO_LINK"}\t${file}\t${origin?.url ?? "first line must be the 21st.dev component link"}`);
+for (const { file, origin, hasCode } of pending) {
+  console.log(`${!hasCode ? "NO_CODE" : origin ? "READY" : "NO_LINK"}\t${file}\t${origin?.url ?? "one of the first 10 lines must be the 21st.dev component link"}`);
 }
 if (!pending.length) console.log("NONE");
