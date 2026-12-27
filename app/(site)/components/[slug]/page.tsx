@@ -8,7 +8,7 @@ import CopyButton from "@/components/site/copy-button";
 import PropsTable from "@/components/site/props-table";
 import { COMPONENTS, getComponent, installCommand, type ComponentDoc } from "@/lib/registry";
 import { buildPrompt } from "@/lib/prompt";
-import { readPrompt, readSource, sourceUrl } from "@/lib/source";
+import { readOrigin, readSource } from "@/lib/source";
 
 export function generateStaticParams() {
   return COMPONENTS.map(({ slug }) => ({ slug }));
@@ -62,10 +62,9 @@ const Path = ({ children }: { children: string }) => (
 
 function ComponentDocs({ doc }: { doc: ComponentDoc }) {
   const prompt = buildPrompt(doc);
-  const original = readPrompt(doc);
   const code = readSource(doc.file);
   const demo = readSource(`components/demos/${doc.slug}.tsx`);
-  const source = sourceUrl(original);
+  const origin = readOrigin(doc);
   const install = installCommand(doc);
   const index = COMPONENTS.indexOf(doc);
   const next = COMPONENTS[(index + 1) % COMPONENTS.length];
@@ -120,17 +119,17 @@ function ComponentDocs({ doc }: { doc: ComponentDoc }) {
             <Maximize2 className="size-4" aria-hidden />
             تمام‌صفحه
           </Link>
-          {source && (
-            <a
-              href={source}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
-              <span dir="ltr">21st.dev</span>
-              <ArrowUpRight className="size-4" aria-hidden />
-            </a>
-          )}
+          <a
+            href={origin.url}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+          >
+            <span>
+              منبع اصلی: <bdi>{origin.author}</bdi> در <bdi>21st.dev</bdi>
+            </span>
+            <ArrowUpRight className="size-4 shrink-0" aria-hidden />
+          </a>
         </div>
       </header>
 

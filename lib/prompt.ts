@@ -1,5 +1,5 @@
 import type { ComponentDoc } from "@/lib/registry";
-import { readSource } from "@/lib/source";
+import { readOrigin, readSource } from "@/lib/source";
 
 const fence = (lang: string, title: string, code: string) => "```" + lang + "\n" + title + "\n" + code.trimEnd() + "\n```";
 
@@ -10,8 +10,10 @@ const fence = (lang: string, title: string, code: string) => "```" + lang + "\n"
 export function buildPrompt(doc: ComponentDoc): string {
   const name = doc.file.split("/").pop()!;
   const deps = [...doc.dependencies, ...(doc.animateCss ? ["tw-animate-css"] : [])];
+  const origin = readOrigin(doc);
   const parts = [
     "وظیفه‌ی تو افزودن یک کامپوننت React آماده به این پروژه است.",
+    `منبع اصلی: ${origin.url} (سازنده: ${origin.author})`,
     "",
     "پروژه باید این موارد را پشتیبانی کند:",
     "- ساختار پروژه‌ی shadcn",
